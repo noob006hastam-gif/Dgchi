@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>دیگه چه خبر؟</title>
+<meta name="theme-color" content="#1f5f8b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--bg:#e9eef2;--card:#fff;--ink:#17222e;--soft:#526273;--line:#c5d0da;--lv:#1f5f8b;--on:#fff;color-scheme:light}
+body[data-lv="A"]{--lv:#96590a}
+body[data-lv="B"]{--lv:#0b6e63}
+body[data-lv="C"]{--lv:#2849a6}
+body[data-lv="X"]{--lv:#8a1f4d}
+@media (prefers-color-scheme:dark){
+:root{--bg:#101821;--card:#1a2531;--ink:#eef3f7;--soft:#a3b3c2;--line:#324456;--lv:#7cc0ea;--on:#101821;color-scheme:dark}
+body[data-lv="A"]{--lv:#efb65a}
+body[data-lv="B"]{--lv:#5fd0bf}
+body[data-lv="C"]{--lv:#93adff}
+body[data-lv="X"]{--lv:#f28db8}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Vazirmatn,Tahoma,sans-serif;line-height:1.8}
+main{max-width:440px;margin:0 auto;padding:20px 16px 32px}
+h1{font-size:2.4rem;margin:12px 0 4px;color:var(--lv);line-height:1.4}
+h2{font-size:1.5rem;margin:0 0 8px;color:var(--lv)}
+p{margin:6px 0;color:var(--soft)}
+button,input{font:inherit;width:100%;border-radius:12px;padding:12px;margin-top:10px}
+button{border:2px solid var(--lv);background:var(--lv);color:var(--on);font-weight:700;cursor:pointer}
+button.alt{background:transparent;color:var(--lv)}
+button.quiet{border-color:transparent;background:transparent;color:var(--soft);font-weight:400}
+input{border:2px solid var(--line);background:var(--card);color:var(--ink);text-align:center}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.card{background:var(--card);border:3px solid var(--lv);border-radius:24px;padding:20px;min-height:320px;display:flex;flex-direction:column;margin:12px 0;box-shadow:8px 8px 0 var(--line)}
+.q{font-size:1.45rem;font-weight:700;margin:auto 0;padding:20px 0;color:var(--ink)}
+.row{display:flex;justify-content:space-between;gap:8px;color:var(--soft);font-size:.9rem}
+.who{font-size:1.15rem;font-weight:700;color:var(--lv)}
+.code{font-size:3rem;font-weight:800;text-align:center;letter-spacing:8px;direction:ltr;color:var(--ink)}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--lv)}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+const Q={
+A:`اگه زندگیت یه فیلم بود، اسمش چی می‌شد؟
+کدوم غذا رو می‌تونی یه هفتهٔ کامل پشت سر هم بخوری؟
+عجیب‌ترین ترکیب خوراکی که دوست داری چیه؟
+بچه که بودی می‌خواستی چه‌کاره بشی؟
+کدوم کارتون بچگیت رو هنوزم دوست داری؟
+اگه یه قدرت ماورایی داشتی، چی انتخاب می‌کردی؟
+صبح‌آدمی یا شب‌آدم؟ از کجا معلومه؟
+آخرین چیزی که از ته دل خندوندت چی بود؟
+اگه الان یه بلیت مجانی داشتی، کجا می‌رفتی؟
+کدوم آهنگ رو از حفظی ولی روت نمی‌شه بگی؟
+بی‌استفاده‌ترین استعدادت چیه؟
+اگه یه روز حیوون خونگی بودی، چی می‌شدی؟
+چه بویی تو رو پرت می‌کنه به بچگی؟
+بدترین مدل مویی که داشتی چی بود؟
+تو گوشیت از چی بیشتر از همه عکس داری؟
+اگه مغازه داشتی، چی می‌فروختی؟
+کدوم کار خونه رو حاضری با همه‌چی عوض کنی؟
+اولین چیزی که با پول خودت خریدی چی بود؟
+چای یا قهوه؟ چطوری دوستش داری؟
+بچگی از چی الکی می‌ترسیدی؟
+اگه می‌تونستی یه روز جای یکی زندگی کنی، کی رو انتخاب می‌کردی؟
+کدوم کلمه یا تیکه‌کلام رو زیادی استفاده می‌کنی؟
+تعطیلات ایده‌آلت دریاست، کوه یا خونه؟
+عجیب‌ترین خوابی که یادته چی بوده؟
+کدوم اپ رو پاک کنن زندگیت مختل می‌شه؟
+اسم مستعار بچگیت چی بود و از کجا اومد؟
+چه چیزی رو همه دوست دارن ولی تو نه؟
+تو آشپزی چه غذایی رو با افتخار درست می‌کنی؟
+اگه تو یه جزیره گیر بیفتی، کدوم سه چیز رو می‌خوای؟
+کدوم فصل شبیه توئه؟ چرا؟
+آخرین چیزی که تو اینترنت سرچ کردی و عجیب بود چی بود؟
+چه چیزی رو بی‌دلیل جمع می‌کنی یا نگه می‌داری؟
+تو دورهمی‌ها معمولاً کدوم آدمی؟
+اگه امشب مهمونی می‌گرفتی، تمش چی بود؟
+ساده‌ترین چیزی که حالت رو خوب می‌کنه چیه؟`,
+B:`دوست‌هات تو رو با کدوم ویژگی می‌شناسن؟
+بزرگ‌ترین شیطنت دوران مدرسه‌ت چی بود؟
+کدوم عادتت رو از خانواده‌ت گرفتی؟
+وقتی عصبانی می‌شی چه شکلی می‌شی؟
+چه چیز کوچیکی می‌تونه کل روزت رو خراب کنه؟
+خجالت‌آورترین خاطره‌ای که الان بهش می‌خندی چیه؟
+اولین برداشت آدم‌ها از تو معمولاً چقدر غلطه؟
+تو چه کاری زیادی وسواس به خرج می‌دی؟
+آخرین بار کِی یه چیز رو برای اولین بار امتحان کردی؟
+دروغ مصلحتی پرتکرارت چیه؟
+اگه پول مسئله نبود، روزهات چطور می‌گذشت؟
+تو دعوا بیشتر حرف می‌زنی، سکوت می‌کنی یا می‌ری؟
+چه نصیحتی رو زیاد به بقیه می‌کنی ولی خودت گوش نمی‌دی؟
+کدوم خریدت رو هنوزم نمی‌تونی توجیه کنی؟
+چی باعث می‌شه زود به کسی اعتماد کنی؟
+وقتی حوصله‌ت سر می‌ره چیکار می‌کنی؟
+کدوم فیلم یا کتاب نگاهت رو عوض کرد؟
+تو گروه دوستی نقشت چیه؟
+چه چیزی رو همیشه عقب می‌ندازی؟
+بهترین تعریفی که ازت شده چی بوده؟
+با تنهایی چطوری کنار میای؟
+کدوم قانون شخصی رو هیچ‌وقت زیر پا نمی‌ذاری؟
+تصمیم‌هات رو بیشتر با دل می‌گیری یا عقل؟ یه مثال بزن.
+چه چیزی زود حسودیت رو قلقلک می‌ده؟
+معلم یا استادی که یادت مونده کیه و چرا؟
+اگه می‌تونستی یه مهارت رو یک‌شبه یاد بگیری، چی بود؟
+بدترین شغل یا کاری که انجام دادی چی بود؟
+آدم برنامه‌ریزی هستی یا لحظه‌ای؟
+چه موضوعی هست که می‌تونی ساعت‌ها درباره‌ش حرف بزنی؟
+وقتی حالت بده دوست داری بقیه چیکار کنن؟
+کدوم نظرت با بیشتر آدم‌ها فرق داره؟
+لجبازیت کجا بیشتر گل می‌کنه؟
+چه چیزی در خونه‌ت خیلی شبیه خودته؟
+چی تو رو ذوق‌زده می‌کنه که بقیه درکش نمی‌کنن؟
+خودت رو تو سه کلمه بگو و یکیش رو توضیح بده.`,
+C:`کدوم اتفاق زندگیت بیشتر از همه تغییرت داد؟
+خوشبختی برای تو دقیقاً چه شکلیه؟
+تو دوستی چه کاری برات خط قرمزه؟
+آخرین بار کِی از ته دل گریه کردی؟
+چه چیزی رو دیر فهمیدی و کاش زودتر می‌دونستی؟
+از نظر تو یه رابطهٔ سالم چه نشونه‌ای داره؟
+بیشتر از همه دلتنگ کدوم دورهٔ زندگیتی؟
+چه کسی بیشترین تأثیر رو روی شخصیتت داشته؟
+چی باعث می‌شه احساس امنیت کنی؟
+کدوم شکستت بعدها به نفعت تموم شد؟
+عشق رو بیشتر با چه رفتاری نشون می‌دی؟
+دوست داری بقیه چطور بهت محبت کنن؟
+چه باوری داشتی که الان کاملاً عوض شده؟
+برای چه چیزی تو زندگیت بیشتر از همه جنگیدی؟
+کِی احساس می‌کنی واقعاً خودتی؟
+چه چیزی رو سخت می‌بخشی؟
+بزرگ‌ترین نگرانیت دربارهٔ آینده چیه؟
+چه لحظه‌ای رو دوست داری دوباره زندگی کنی؟
+تو کدوم موقعیت بیشتر از همه احساس تنهایی کردی؟
+چه چیزی از خانواده‌ت رو می‌خوای ادامه بدی و چی رو نه؟
+موفقیت از نظر تو با ده سال پیش چه فرقی کرده؟
+درخواست کمک برات آسونه یا سخت؟ چرا؟
+کدوم حرف هنوز تو ذهنت مونده و اذیتت می‌کنه؟
+به چی تو خودت از همه بیشتر افتخار می‌کنی؟
+چه چیزی به زندگیت معنی می‌ده؟
+وقتی کسی ناراحتت می‌کنه بهش می‌گی؟
+کدوم دوستی تموم‌شده هنوز برات مهمه؟
+اگه ده سال بعدت رو ببینی، امیدواری چی ببینی؟
+چه چیزی رو آدم‌ها دربارهٔ تو درست نمی‌فهمن؟
+آخرین بار کِی نظرت دربارهٔ یه آدم کاملاً برگشت؟
+چه ترسی جلوی یکی از آرزوهات رو گرفته؟
+چه کاری از طرف یه غریبه هنوز یادته؟
+«خونه» برات یعنی چی؟
+تو این یه سال چقدر و چطور عوض شدی؟
+قدردان کدوم آدم هستی که هیچ‌وقت درست بهش نگفتی؟`,
+X:`چه بخشی از خودت رو معمولاً از بقیه پنهون می‌کنی؟
+هنوز منتظر عذرخواهی کی هستی؟
+به کی یه عذرخواهی بدهکاری؟
+چه چیزی رو هنوز نتونستی خودت رو بابتش ببخشی؟
+اگه نترسی قضاوت بشی، چی رو اعتراف می‌کنی؟
+بزرگ‌ترین ترست تو رابطه با آدم‌ها چیه؟
+کِی وانمود کردی حالت خوبه در حالی که نبود؟
+چه چیزی رو تو بچگی لازم داشتی و نگرفتی؟
+اگه می‌تونستی یه جمله به نوجوونی خودت بگی، چی می‌گفتی؟
+کدوم رؤیا رو کنار گذاشتی و هنوز بهش فکر می‌کنی؟
+چه الگویی تو روابطت مدام تکرار می‌شه؟
+کِی بیشتر از همه از خودت ناامید شدی؟
+چه چیزی باعث می‌شه از آدم‌ها فاصله بگیری؟
+کدوم خاطره هنوز سنگینه؟
+فکر می‌کنی آدم‌ها چرا ممکنه ازت برنجن؟
+به چه چیزی تو زندگی بقیه غبطه می‌خوری؟
+چه حرفی رو دلت می‌خواست از پدر یا مادرت بشنوی؟
+آخرین بار کِی احساس کردی کافی نیستی؟
+چه چیزی رو فقط برای راضی نگه داشتن بقیه انجام می‌دی؟
+کدوم «نه» رو باید می‌گفتی و نگفتی؟
+چه حقیقتی دربارهٔ خودت رو سخت قبول کردی؟
+اگه امروز آخرین فرصت حرف زدن با یه نفر از گذشته بود، کی و چی؟
+بیشتر از دیده نشدن می‌ترسی یا از زیادی دیده شدن؟
+چه چیزی رو از دست دادی که هنوز جاش خالیه؟
+کِی بیشتر از همه به حمایت احتیاج داشتی و کسی نفهمید؟
+چه نقشی رو سال‌هاست بازی می‌کنی و ازش خسته‌ای؟
+تو عشق یا دوستی، چی باعث می‌شه عقب بکشی؟
+کدوم تصمیم رو از روی ترس گرفتی؟
+چه چیزی رو دوست داری تو خودت تغییر بدی ولی نمی‌دونی چطور؟
+چی باعث می‌شه فکر کنی دوست‌داشتنی هستی؟
+آخرین چیزی که بهت امید داد وقتی کم آورده بودی چی بود؟
+اگه مطمئن بودی شکست نمی‌خوری، چی رو شروع می‌کردی؟
+چه سؤالی رو امیدواری هیچ‌کس ازت نپرسه؟ لازم نیست جوابش بدی.
+الان تو زندگیت دقیقاً به چی احتیاج داری؟
+امشب چه چیزی دربارهٔ خودت گفتی یا فهمیدی که انتظارش رو نداشتی؟`,
+// وایلدکارت‌ها، تنظیم‌شده برای دو نفر
+W:`سه ویژگی خوب طرف مقابلت رو بگو.
+ادای طرف مقابلت رو دربیار.
+گالریت رو باز کن و داستان یه عکس قدیمی رو تعریف کن.
+یه سؤال دلخواه از طرف مقابلت بپرس.
+طرف مقابل حدس بزنه جوابت به سؤال بعدیِ خودت چیه، بعد خودت بگو.
+یه آهنگ بذار که این روزهات رو توصیف می‌کنه.
+۳۰ ثانیه بدون خنده تو چشم هم نگاه کنین (اگه دورین، تو تماس تصویری).
+دو راست و یه دروغ دربارهٔ خودت بگو تا طرف مقابل دروغ رو پیدا کنه.
+برای تیم دونفره‌تون یه اسم انتخاب کن و دلیلش رو بگو.
+یه خاطرهٔ مشترک‌تون رو تعریف کن.
+تو یه دقیقه چهرهٔ طرف مقابلت رو بکش و بهش هدیه بده.
+طرف مقابلت رو تو یه کلمه توصیف کن.
+به یه نفر که دلتنگشی همین الان یه پیام کوتاه بده.
+از طرف مقابلت بخواه یه سؤال بی‌سانسور ولی محترمانه ازت بپرسه.
+بگو فکر می‌کنی طرف مقابلت ده سال دیگه کجاست.
+یه مهارت کوچیک به طرف مقابلت یاد بده.
+با هم یه برنامه برای دیدار بعدی بچینین.
+یه جملهٔ تشکر به طرف مقابلت بگو.
+جمله رو کامل کن: «کمتر کسی می‌دونه که من…»
+یکی از کارت‌های قبلی رو انتخاب کن تا هر دو جوابش رو بدین.`
+};
+for(const k in Q)Q[k]=Q[k].split('\n');
+
+const LV=[['A','یخ‌شکن','سبک و خودمونی شروع کنیم.'],['B','تو کیستی؟','حالا یه کم بیشتر همدیگه رو بشناسیم.'],['C','سؤالات عمیق','عجله نکنین و خوب به هم گوش بدین.'],['X','عمیق‌تر','سؤال‌ها شخصی‌ترن. هر کدوم‌تون راحت می‌تونه پاس بده.']];
+const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+const en=s=>s.replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g,'');
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function rng(a){return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+
+// کد جلسه بذر کارت‌هاست: کد یکسان = کارت‌ها و ترتیب یکسان روی هر دو گوشی
+function build(code){
+  const r=rng(Number(code));
+  const shuf=n=>{const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  const first=Math.floor(r()*2),wild=shuf(Q.W.length),steps=[];
+  LV.forEach(([k],li)=>{
+    const d=shuf(Q[k].length);
+    steps.push({intro:li});
+    for(let i=0;i<4;i++)steps.push({lv:k,who:(first+i)%2,pool:[0,1,2,3,4,5,6,7].map(n=>d[i+n*4])});
+    steps.push({lv:k,wild:true,who:(first+li)%2,pool:[0,1,2,3,4].map(n=>wild[li+n*4])});
+  });
+  return steps;
+}
+
+let S={};
+
+// ---- هماهنگی دو گوشی: یه کلاینت کوچیک MQTT روی دو سرور عمومی ----
+const BROKERS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
+const ME=Math.random().toString(36).slice(2,10);
+const enc=new TextEncoder(),dec=new TextDecoder();
+let links=[];
+const str=t=>{const b=enc.encode(t);return[b.length>>8,b.length&255,...b]};
+function packet(head,body){const len=[];let n=body.length;do{let d=n%128;n=Math.floor(n/128);len.push(n?d|128:d)}while(n);return new Uint8Array([head,...len,...body])}
+const topic=()=>'dige-che-khabar/v1/'+S.code;
+const message=()=>packet(0x31,[...str(topic()),...enc.encode(JSON.stringify({v:S.v,by:S.by,i:S.i,sw:S.sw}))]);
+function connect(){
+  links=BROKERS.map(url=>{
+    const L={url,ok:false,dead:false};
+    const open=()=>{
+      if(L.dead)return;
+      let ws;try{ws=new WebSocket(url,'mqtt')}catch(e){return}
+      L.ws=ws;ws.binaryType='arraybuffer';let buf=[];
+      ws.onopen=()=>ws.send(packet(0x10,[...str('MQTT'),4,2,0,30,...str('dck-'+ME)]));
+      ws.onmessage=e=>{
+        buf.push(...new Uint8Array(e.data));
+        while(buf.length>1){
+          let len=0,m=1,p=1,b;
+          do{if(p>=buf.length)return;b=buf[p++];len+=(b&127)*m;m*=128}while(b&128);
+          if(buf.length<p+len)return;
+          const type=buf[0]>>4,body=buf.slice(p,p+len);buf=buf.slice(p+len);
+          if(type===2&&body[1]===0)ws.send(packet(0x82,[0,1,...str(topic()),0]));
+          if(type===9){L.ok=true;status();if(S.v)ws.send(message())}
+          if(type===3){const tl=body[0]*256+body[1];receive(dec.decode(new Uint8Array(body.slice(2+tl))),L)}
+        }
+      };
+      ws.onclose=()=>{L.ok=false;status();if(!L.dead)L.timer=setTimeout(open,3000)};
+      L.ping=L.ping||setInterval(()=>{if(L.ws.readyState===1)L.ws.send(new Uint8Array([0xC0,0]))},20000);
+    };
+    open();return L;
+  });
+}
+function disconnect(){links.forEach(L=>{L.dead=true;clearTimeout(L.timer);clearInterval(L.ping);if(L.ws)L.ws.close()});links=[]}
+function publish(){links.forEach(L=>{if(L.ok&&L.ws.readyState===1)L.ws.send(message())})}
+function receive(text,L){
+  let m;try{m=JSON.parse(text)}catch(e){return}
+  if(!m||!Number.isInteger(m.v)||!Number.isInteger(m.i)||m.i<0||m.i>S.steps.length||typeof m.sw!=='object'||!m.sw)return;
+  if(m.v>S.v||(m.v===S.v&&String(m.by)>S.by)){S.v=m.v;S.by=String(m.by);S.i=m.i;S.sw=m.sw;save();render()}
+  else if(m.v<S.v&&L.ok)L.ws.send(message());
+}
+function status(){const el=document.getElementById('net');if(!el)return;
+  el.textContent=links.some(L=>L.ok)?'اتصال برقراره، کارت‌ها خودکار جلو می‌رن':'اتصال قطعه. فعلاً هر دو دکمه‌ها رو دستی بزنین'}
+function change(){S.v++;S.by=ME;save();publish();render()}
+function save(){try{localStorage.setItem('dck',JSON.stringify({code:S.code,role:S.role,names:S.names,i:S.i,sw:S.sw,v:S.v,by:S.by}))}catch(e){}}
+const saved=()=>{try{return JSON.parse(localStorage.getItem('dck'))}catch(e){return null}};
+function forget(){try{localStorage.removeItem('dck')}catch(e){}}
+function resume(d){disconnect();S={...d,steps:build(d.code)};if(S.role!==null)connect();render()}
+const app=document.getElementById('app');
+function show(html,lv){document.body.dataset.lv=lv||'';app.innerHTML=html;scrollTo(0,0)}
+const on=(id,f)=>document.getElementById(id).onclick=f;
+const newCode=()=>String(100000+Math.floor(Math.random()*900000));
+
+function home(){
+  disconnect();const d=saved();
+  show(`<h1>دیگه چه خبر؟</h1><p>بازی دونفره برای بهتر شناختن همدیگه. از هر سطح، هر نفر ۲ سؤال جواب می‌ده.</p>
+  ${d?'<button id="re">ادامهٔ بازی قبلی</button>':''}<button id="mk">ساختن جلسه</button><button class="alt" id="jn">ورود با کد</button><button class="quiet" id="one">بازی با یه گوشی</button>`);
+  on('mk',create);if(d)on('re',()=>resume(d));on('jn',join);on('one',single);
+}
+function create(){
+  const code=newCode();
+  show(`<h2>کد جلسه</h2><div class="code">${code}</div>
+  <p>این کد رو برای طرف مقابلت بفرست. اونم همین بازی رو باز کنه و «ورود با کد» رو بزنه.</p>
+  <p>هر دو گوشی به اینترنت وصل باشن. هر کدوم «کارت بعدی» رو بزنه، اون یکی هم جلو می‌ره.</p>
+  <button id="go">شروع بازی</button><button class="quiet" id="bk">برگشت</button>`);
+  on('go',()=>start(code,0));on('bk',home);
+}
+function join(){
+  show(`<h2>ورود با کد</h2><p>کد ۶ رقمی‌ای که برات فرستاده رو بنویس.</p>
+  <input id="c" inputmode="numeric" maxlength="6" aria-label="کد جلسه"><p id="err" role="alert"></p>
+  <button id="go">ورود به جلسه</button><button class="quiet" id="bk">برگشت</button>`);
+  on('go',()=>{const c=en(document.getElementById('c').value);
+    if(c.length===6)start(c,1);else document.getElementById('err').textContent='کد باید ۶ رقم باشه.'});
+  on('bk',home);
+}
+function single(){
+  show(`<h2>بازی با یه گوشی</h2><p>گوشی رو دست‌به‌دست کنین.</p>
+  <input id="a" placeholder="اسم نفر اول" aria-label="اسم نفر اول" maxlength="20"><input id="b" value="تهمینه" aria-label="اسم نفر دوم" maxlength="20">
+  <button id="go">شروع بازی</button><button class="quiet" id="bk">برگشت</button>`);
+  on('go',()=>start(newCode(),null,[document.getElementById('a').value.trim()||'نفر اول',document.getElementById('b').value.trim()||'نفر دوم']));
+  on('bk',home);
+}
+function start(code,role,names){disconnect();S={code,role,names,steps:build(code),i:0,sw:{},v:role===0?1:0,by:role===0?ME:''};save();if(role!==null)connect();render()}
+
+function render(){
+  const {steps,i,role,names,code}=S;
+  if(i>=steps.length)return end();
+  const s=steps[i];
+  const nav=`<button class="quiet" id="bk">${i?'کارت قبلی':'خروج از جلسه'}</button>`;
+  const top=role===null?'':`<div class="row"><span>کد جلسه: ${code}</span><span>${role?'مهمان':'سازنده'}</span></div><p id="net" role="status"></p>`;
+  if('intro' in s){
+    const [k,title,note]=LV[s.intro];
+    show(`${top}<div class="card"><div class="q">سطح ${k}<br>${title}</div><p>${note}</p></div><button id="nx">دیدن اولین کارت</button>${nav}`,k);
+  }else{
+    const n=S.sw[i]||0,id=s.pool[n%s.pool.length],text=Q[s.wild?'W':s.lv][id];
+    const who=role===null?`نوبت ${esc(names[s.who])}`:s.who===role?'نوبت توئه، جواب بده':'نوبت طرف مقابله، گوش کن';
+    const total=steps.filter(x=>!('intro' in x)).length,num=steps.slice(0,i+1).filter(x=>!('intro' in x)).length;
+    show(`${top}<div class="bar" aria-hidden="true"><i style="width:${num/total*100}%"></i></div>
+    <div class="card"><div class="row"><span>${s.wild?'وایلدکارت':'سطح '+s.lv}</span><span>کارت ${fa(num)} از ${fa(total)}</span></div>
+    <div class="q">${text}</div><div class="who">${who}</div><div class="row"><span>شمارهٔ سؤال: ${fa(id+1)}</span></div></div>
+    <button id="nx">کارت بعدی</button><button class="alt" id="sw">پاس، یه کارت دیگه</button>
+    ${nav}`,s.lv);
+    on('sw',()=>{S.sw[i]=n+1;change()});
+  }
+  on('nx',()=>{S.i++;change()});
+  on('bk',()=>{if(S.i){S.i--;change()}else{forget();home()}});
+  status();
+}
+function end(){
+  show(`<h1>تموم شد</h1><p>۱۶ سؤال و ۴ وایلدکارت رو با هم رد کردین.</p>
+  <div class="card"><div class="q">امشب چه چیز تازه‌ای دربارهٔ همدیگه فهمیدین؟</div></div>
+  <button id="ag">یه دور دیگه</button><button class="quiet" id="bk">کارت قبلی</button>`,'X');
+  on('ag',()=>{forget();home()});on('bk',()=>{S.i--;change()});
+}
+home();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S.role!=null&&links.length&&!links.some(L=>L.ok)){disconnect();connect()}});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
